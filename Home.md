@@ -4,3 +4,9 @@ Welcome to the technova wiki!
 * [Trace Resistance Series Pitch](resistance-pitch)
 
 
+## Articles
+
+* [1. Fun with Ink PCBs, Introduction DRAFT](pt1)
+* [2. Fun with Ink PCBs, DC Analysis DRAFT](pt2)
+
+
