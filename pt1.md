@@ -2,7 +2,7 @@
 
 While repairing an old Ham radio transmitter back in high school, I found a bad capacitor. It was a large metal-can electrolytic type, bolted to the steel chassis of the radio. Because it was part of the negative 250 Vdc bias supply, the can was isolated from the chassis with an insulating fiber washer. Unfortunately, the replacement capacitor didn't come with such a washer, and I couldn't use the old one because it didn't fit. Not to be deterred, I decided to make my own custom insulator using a piece of rubber cut from an old bicycle inner tube. To this day, I still remember the small explosion that resulted when I flipped on the power switch, not to mention the odor that was released -- I dubbed it "Essence of Midnight in Pittsburg". I learned the hard way that inner tubes are not just rubber, but contain a substantial amount of carbon black and therefore don't make very good insulators. 
 
-Despite my questionable background in less-than-perfect conductors, I have decided to explore the topic in a series of articles. The goal will be to explore the use of conductive inks as printed circuit board (PCB) traces, from an experimental point of view. I hope to shed some light on the various issues one must consider when using conductive inks in many common everyday circuits. After an overview of the technology, I will design and build a demonstration PCB where to simulate trace resistances electronically and evaluate the performance - how much resistance in a PCB trace can we tolerate?. At the conculsion, I might build the same basic circuit board but using printed inks. Here is a rough outline of the series, but there could be some unexpected twists and turns along the way:
+Despite my questionable background in less-than-perfect conductors, I have decided to explore the topic in a series of articles. The goal will be to explore the use of conductive inks as printed circuit board (PCB) traces, from an experimental point of view. I hope to shed some light on the various issues one must consider when using conductive inks in many common everyday circuits. After an overview of the technology, I will design and build a demonstration PCB where to simulate trace resistances electronically and evaluate the performance - how much resistance in a PCB trace can we tolerate?. At the conclusion, I might build the same basic circuit board but using printed inks. Here is a rough outline of the series, but there could be some unexpected twists and turns along the way:
 
 * Part 1: Introduction 
 * Part 2: Static DC Analysis
@@ -15,7 +15,7 @@ Despite my questionable background in less-than-perfect conductors, I have decid
 
 ## What is Resistance?
 
-Resistivity is an intrensic property of a material. Don't be confused when looking up data, you'll see this property variously called, Specific Resistance, Bulk Resistivity, Volume Resistivity, and Electrical Resistivity. The same element, such as copper, might have different resistivity depending on how it is prepared, such as annealed, drawn, etc. The same conductive ink formulation might have different resistivity depending on how it is applied and cured. Another effect is temperature -- the resistance of many materials lowers with reduced temperature, and some materials become superconductors with zero resistance at exteremely low temperatures. But for the purposes of this article series, the term "material" will be used to indicate certain material + preparation + temperature combination.
+Resistivity is an intrinsic property of a material. Don't be confused when looking up data, you'll see this property variously called, Specific Resistance, Bulk Resistivity, Volume Resistivity, and Electrical Resistivity. The same element, such as copper, might have different resistivity depending on how it is prepared, such as annealed, drawn, etc. The same conductive ink formulation might have different resistivity depending on how it is applied and cured. Another effect is temperature -- the resistance of many materials lowers with reduced temperature, and some materials become superconductors with zero resistance at extremely low temperatures. But for the purposes of this article series, the term "material" will be used to indicate certain material + preparation + temperature combination.
 
 ![Typical Geometry used to Define Resistivity](images/resistivity-geometry.png)
 
@@ -29,7 +29,7 @@ While resistivity may be useful in some circumstances, the sheet resistance of a
 
 ## Copper -- The Gold Standard of Traces
 
-Us engineers make a convenient simplification when designing circuits -- the interconnections, like wires, PCB traces, and connectors, are usually considered to be perfect shorts. At least in the first-pass analysys. The experienced engineer knows when this doesn't work, and will treat those cases differently. For example, the traces may need to be treated as...
+Us engineers make a convenient simplification when designing circuits -- the interconnections, like wires, PCB traces, and connectors, are usually considered to be perfect shorts. At least in the first-pass analysis. The experienced engineer knows when this doesn't work, and will treat those cases differently. For example, the traces may need to be treated as...
 
 * a series resistor in high current connections
 * an RF transmission line for high-frequency signals
@@ -52,7 +52,7 @@ First, there are four main conductive ink printing technologies:
 
 Basically these inks are all a mix of a base material, which is an insulator, and conductive particles. Usually the conductive material is silver (Ag), but some inks use copper (Cu), cupric oxide (CuO), and even carbon (C). Selecting the exact ink and printing technology will be very specific to each project, considering the application, durability, flexibility, environmental factors, type of electronic circuitry, and many more. For my purposes, I'm going to conveniently ignore all these points and focus instead on the basic electrical properties.
 
-Let's a more detailed look at these conductive inks. I reviewed 40-some inks listed on the Novacentrix website and collected their properties in one big table. Then I was able to group and plot their characterists -- a kind of conductivity competition. The goal is to see how the inks shape up against copper. To start off, let's have a look at the resistivities of these various inks. And looking at this chart, it doesn't look too bad for inks vs. copper ... yet. 
+Let's a more detailed look at these conductive inks. I reviewed 40-some inks listed on the Novacentrix website and collected their properties in one big table. Then I was able to group and plot their characterizes -- a kind of conductivity competition. The goal is to see how the inks shape up against copper. To start off, let's have a look at the resistivities of these various inks. And looking at this chart, it doesn't look too bad for inks vs. copper ... yet. 
 
 ![](images/bulk_resistivities.png)
 
@@ -64,13 +64,13 @@ Now this is interesting. Judging by the resistivities alone, you might have give
 
 ![](images/sheet_resistances.png)
 
-Well, it turns out silkscreened inks can get fairly close to copper. But as we expected, copper wins in all categories because its extermely low resistivity and that copper traces are much thicker than almost all inks. 
+Well, it turns out silkscreened inks can get fairly close to copper. But as we expected, copper wins in all categories because its extremely low resistivity and that copper traces are much thicker than almost all inks. 
 
-There are a couple of reasons that conductive inks are deposited in much thinner layers than copper. Often an application useing printed inks needs to be flexible, and thinner is better. The printing technique can also imposes some thickness limitations. And there is the cost to consider as well. The inks are more expensive than their copper counterparts. While they are usually made with silver, the processing required to make the inks drives their cost more than the precious metal content. 
+There are a couple of reasons that conductive inks are deposited in much thinner layers than copper. Often an application using printed inks needs to be flexible, and thinner is better. The printing technique can also imposes some thickness limitations. And there is the cost to consider as well. The inks are more expensive than their copper counterparts. While they are usually made with silver, the processing required to make the inks drives their cost more than the precious metal content. 
 
 ## Typical PCB trace
 
-In the next article I'll look more at trace resistance and its effect on typical circuits. But let's wrap up this introduction with a random signal trace on a typical PCB -- say some kind of microcontroller. How about an 8 mil trace that runs 3 inches across a board made with 1 oz copper (there are those pesky imperial units again). Let's see what kind of resistance such a trace exibits.
+In the next article I'll look more at trace resistance and its effect on typical circuits. But let's wrap up this introduction with a random signal trace on a typical PCB -- say some kind of microcontroller. How about an 8 mil trace that runs 3 inches across a board made with 1 oz. copper (there are those pesky imperial units again). Let's see what kind of resistance such a trace exhibits.
 
 ![](images/example-trace-resistance.png)
 
