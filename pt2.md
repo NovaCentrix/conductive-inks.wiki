@@ -1,8 +1,8 @@
 # Fun PCB Traces, DC Analysis
 
-In part 1 of this series, I gave an overview of printed inks and compared them to ordinaly copper PCB traces. My plan in writing these articles is to learn about printed ink conductors primarily on my own, through analysis and experiments. Therefore I have intentionally avoided digging too deep into the details of how it's commonly done in the industry (an approach I wouldn't recommend for someone doing this for a professional product). But I do know people are indeed using printed inks for a variety of circuitry, so I don't expect to find any showstoppers in the analyses that follow.
+In part 1 of this series, I gave an overview of printed inks and compared them to ordinary copper PCB traces. My plan in writing these articles is to learn about printed ink conductors primarily on my own, through analysis and experiments. Therefore I have intentionally avoided digging too deep into the details of how it's commonly done in the industry (an approach I wouldn't recommend for someone doing this for a professional product). But I do know people are indeed using printed inks for a variety of circuitry, so I don't expect to find any showstoppers in the analyses that follow.
 
-First of all, let's have a look at some common types of circuits on a typical PCB and do a sanity check on the overall concept. But what constitutes a "typical" PCB? That's a question which has no correct answer, but as the author, I get to pick one. And I choose something that is very common these days, a small microcontroller board with a handful of typical interfaces. There won't be any Ku-band radars used in the design, nor will I be building a 480VAC three-phase power supply. Voltages will be 5Vdc or +3.3Vdc, occassionally higher voltages up to +24Vdc may be considered. I will want to use a crystal oscillator circuit to see how that performs. This gives a rough idea of the sample PCB I will be making for this project. The final details will be ironed out over the next couple of articles.
+First of all, let's have a look at some common types of circuits on a typical PCB and do a sanity check on the overall concept. But what constitutes a "typical" PCB? That's a question which has no correct answer, but as the author, I get to pick one. And I choose something that is very common these days, a small microcontroller board with a handful of typical interfaces. There won't be any Ku-band radars used in the design, nor will I be building a 480VAC three-phase power supply. Voltages will be 5Vdc or +3.3Vdc, occasionally higher voltages up to +24Vdc may be considered. I will want to use a crystal oscillator circuit to see how that performs. This gives a rough idea of the sample PCB I will be making for this project. The final details will be ironed out over the next couple of articles.
 
 ## Kinds of Interfaces
 
@@ -36,17 +36,10 @@ Compare to power, signals should pose little problems. Typical logic inputs on p
 
 #### I/O Driving
 
-What about higher current loads, such as LEDs, Relays, in the tens of milliamps? Having just run the numbers for power and signal traces, I'm going to wave my hands and declare "no problem". Just put the driver circuit, a transitor, an RS-422 interface driver, etc., very close to the device or I/O connector. This way the higher current only flows a short distance and the trace resistance will be less important. This is something we usually do anyway when placing components on a PCB, so I am not seeing a big issue. 
+What about higher current loads, such as LEDs, Relays, in the tens of milliamps? Having just run the numbers for power and signal traces, I'm going to wave my hands and declare "no problem". Just put the driver circuit, a transistor, an RS-422 interface driver, etc., very close to the device or I/O connector. This way the higher current only flows a short distance and the trace resistance will be less important. This is something we usually do anyway when placing components on a PCB, so I am not seeing a big issue. 
 
 ## Wrap-up
 
 After mulling over these numbers, I'm not worried, yet. Power is going to be a challenge, signals less so. It occurs to me that the design and layout of a printed ink circuit board requires very close attention to current paths and returns. This is something we do (or should be doing) for ordinary copper PCB designs, but copper has such high conductivity that we can often get away with being lazy about current path management. I'm seeing that printed inks are not going to be as forgiving. But I'm excited -- if I can learn to successfully design printed ink circuit boards, those skills will directly apply to ordinary PCB designs as well.
 
 Next article I'll do a little analysis of ink traces on the dynamic performance of a design. Intuitively I know that charging an input's shunt capacitance is going to be slower through a resistive trace than copper. We'll look at the numbers and decide whether that's going be an issue or not. Then finally I'll get around to building a PCB to demonstrate these concepts.
-
-
-
-
-
-
-
