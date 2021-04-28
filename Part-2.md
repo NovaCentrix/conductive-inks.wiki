@@ -1,5 +1,5 @@
 # Conductive Ink PCBs, DC Analysis
-by Chris Lott
+by <a href="https://github.com/thestumbler">Chris Lott</a>
 
 ![](images/novacentrix-arduino.jpg)
 
