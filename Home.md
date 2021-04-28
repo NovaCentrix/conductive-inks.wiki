@@ -6,7 +6,7 @@ Welcome to the NovaCentrix conductive-inks wiki!
 
 ## Articles
 
-* [1. Conductive Ink PCBs, Introduction](pt1)
-* [2. Conductive Ink PCBs, DC Analysis](pt2)
+* [1. Conductive Ink PCBs, Introduction](Part-1)
+* [2. Conductive Ink PCBs, DC Analysis](Part-2)
 
 
