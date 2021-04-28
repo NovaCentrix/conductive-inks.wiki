@@ -63,7 +63,7 @@ Conductive inks are designed to be conductive, but do not have the same properti
 First, there are four main conductive ink printing technologies:
 
 * Silkscreen (think of tee-shirt or PCB lettering printing)
-* Flexography (think of rubber stamps, which I am told are obsolete)
+* Flexography (think of rubber stamps)
 * Inkjet (think of your home color printer)
 * Aerosol (think of an airbrush tee-shirt artist)
 
