@@ -69,7 +69,7 @@ First, there are four main conductive ink printing technologies:
 
 Basically these inks are all a mix of a base material, which is an insulator, and conductive particles. Usually the conductive material is silver (Ag), but some inks use copper (Cu), cupric oxide (CuO), and even carbon (C). Selecting the exact ink and printing technology will be very specific to each project, considering the application, durability, flexibility, environmental factors, type of electronic circuitry, and many more. For my purposes, I'm going to conveniently ignore all these points and focus instead on the basic electrical properties.
 
-Let's take a more detailed look at those electrical properties. I reviewed 40-some inks listed on the Novacentrix website and collected their properties in one big table. Then I was able to group and plot their characterizes -- a kind of conductivity competition. The goal is to see how the inks shape up against copper. To start off, let's have a look at the resistivities of these various inks. And looking at this chart, it doesn't look too bad for inks vs copper, yet.
+Let's take a more detailed look at those electrical properties. I reviewed 40-some inks listed on the Novacentrix website and collected their properties in one big table. Then I was able to group and plot their characteristics -- a kind of conductivity competition. The goal is to see how the inks shape up against copper. To start off, let's have a look at the resistivities of these various inks. And looking at this chart, it doesn't look too bad for inks vs copper, yet.
 
 
 ![](images/bulk_resistivities.png)
