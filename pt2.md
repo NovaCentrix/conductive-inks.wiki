@@ -16,7 +16,7 @@ This method uses the same concept as common inkjet printers, and in some cases a
 
 #### [Silkscreen](https://en.wikipedia.org/wiki/Screen_printing)
 
-Silkscreening has the advantage of an extremely low cost of entry and can be done by hand. With little effort you can be printing circuits on your kitchen table without breaking the bank.
+Silkscreening has the advantage of an extremely low cost of entry and <a href="https://youtu.be/NS8Q9LUIKA8" target="_blank">can be done by hand</a>. With little effort you can be printing circuits on your kitchen table without breaking the bank.
 
 #### [Aerosol](https://en.wikipedia.org/wiki/Printed_electronics#Aerosol_jet_printing)
 
