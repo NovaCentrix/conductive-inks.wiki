@@ -108,6 +108,6 @@ I am the proprietor of Chris's Corner, an electrical engineer with more years in
  
 2. Page 465, <a href="https://archive.org/embed/HandbookOfChemistryAndPhysics8thEd.1920">CRC Handbook of Chemistry and Physics, 8th Edition, 1920.</a> from <a href="https://archive.org">the Internet Archive</a>, identifier ark:/13960/t2g751s54, Public Domain Mark 1.0
  
-3. Lead image: from <a href="https://www.novacentrix.com/sites/default/files/flexible-electronics.jpg">Novacentrix website</a>
+3. Lead image: from <a href="https://www.novacentrix.com/sites/default/files/flexible-electronics.jpg">NovaCentrix website</a>
 
 
