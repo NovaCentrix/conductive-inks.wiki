@@ -102,6 +102,6 @@ I am the proprietor of Chris's Corner, an electrical engineer with more years in
 
 ## Credits
 
-1. Lead image: An Arduino built on flex PCB from <a href="https://www.novacentrix.com/sites/default/files/Arduino.jpg">Novacentrix website</a>
+1. Lead image: An Arduino built on flex PCB from <a href="https://www.novacentrix.com/sites/default/files/Arduino.jpg">NovaCentrix website</a>
 
 
