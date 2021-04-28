@@ -6,7 +6,7 @@ Welcome to the technova wiki!
 
 ## Articles
 
-* [1. Fun with Ink PCBs, Introduction (DRAFT)](pt1)
-* [2. Fun with Ink PCBs, DC Analysis (DRAFT)](pt2)
+* [1. Conductive Ink PCBs, Introduction](pt1)
+* [2. Conductive Ink PCBs, DC Analysis](pt2)
 
 
