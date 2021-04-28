@@ -1,6 +1,6 @@
-Welcome to the technova wiki!
+Welcome to the NovaCentrix conductive-inks wiki!
 
-* [Test of Images](Welcome-to-the-Technova-Blog-Staging-Wiki)
+* [Test of Images](Welcome-to-the-NovaCentrix-Blog-Staging-Wiki)
 * [Trace Resistance Series Pitch](resistance-pitch)
 
 
