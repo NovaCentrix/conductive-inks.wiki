@@ -1,7 +1,7 @@
 Welcome to the NovaCentrix conductive-inks wiki!
 
 * [Test of Images](Welcome-to-the-NovaCentrix-Blog-Staging-Wiki)
-* [Trace Resistance Series Pitch](Conductive-Ink-Trace-Resistance-Blog-Series)
+* [Trace Resistance Blog Series](Conductive-Ink-Trace-Resistance-Blog-Series)
 
 
 ## Articles
