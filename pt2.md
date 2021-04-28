@@ -8,7 +8,7 @@ Although my focus is going to be on the electrical aspects of these inks, let's 
 
 #### [Flexography](https://en.wikipedia.org/wiki/Flexography)
 
-Flexography, or flexo, can print at high speeds and can print on very thin materials (imagine a spool of packing tape, for example). There is a bit of setup involved, as printing plates must be made for each design, so flexo is better suited to high volume printing. The investment is pricey -- a flexo printing setup costs well over $100K.
+Flexography, or flexo, can print at high speeds and can <a href="https://nsmz.com/r2r/challenger-600/">print on very thin materials</a> (imagine a spool of packing tape, for example). There is a bit of setup involved, as printing plates must be made for each design, so flexo is better suited to high volume printing. The investment is pricey -- a flexo printing setup costs well over $100K.
 
 #### [Inkjet](https://en.wikipedia.org/wiki/Inkjet_printing)
 
