@@ -31,7 +31,7 @@ First of all, let's have a look at some common types of circuits on a typical PC
 
 #### Power
 
-Delivering power to a load, be it your on-board processing circuitry or an external sensors or actuators, is one obvious situation where the resistance of conductive inks could an important factor. Let's consider a few such circuits and see what happens.
+Delivering power to a load, be it your on-board processing circuitry or an external sensor or actuator, is one obvious situation where the resistance of conductive inks could play an important factor. Let's consider a few such circuits and see what happens.
 
 How about the power needs of a small microprocessor board? I took four random modules from my lab bench and measured their current draw. You can see from the result below that anywhere from say 20 mA to 60 mA was needed. 
 
