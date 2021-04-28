@@ -85,7 +85,12 @@ When calculating with numbers having the various units of Ω·m, μΩ·cm, Ω/�
 >>>
 ```
 
-In fact, several of the plots were prepared using Python. That code, along with a spreadsheet of various ink properties, is available in this blog's GitHub repository. I will also be making repositories for the experiments, PCB designs, etc., as the series gets rolling.
+In fact, several of the plots were prepared using Python. That code,
+along with a spreadsheet of various ink properties, is available in
+[this blog's GitHub
+repository](https://github.com/thestumbler/technova-inks). 
+I will also be making repositories for the
+experiments, PCB designs, etc., as the series gets rolling.
 
 
 ## About Me
