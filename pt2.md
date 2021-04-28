@@ -20,7 +20,7 @@ Silkscreening has the advantage of an extremely low cost of entry and can be don
 
 #### [Aerosol](https://en.wikipedia.org/wiki/Printed_electronics#Aerosol_jet_printing)
 
-Aerosol, as its name implies, atomizes the ink to deposit it onto a substrate. One advantage of aerosol printing is that it can apply circuits onto 3D objects, something that is almost impossible with the other techniques.
+Aerosol, as its name implies, atomizes the ink to deposit it onto a substrate. One advantage of aerosol printing is that it can <a href="https://youtu.be/m1YqgEGrbPQ?t=15">apply circuits onto 3D objects</a>, something that is almost impossible with the other techniques.
 
 
 ## DC Analyses
