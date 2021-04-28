@@ -1,4 +1,5 @@
 # Conductive Ink PCBs, Introduction
+by Chris Lott
 
 ![](images/flexible-electronics.jpg)
 
