@@ -1,5 +1,5 @@
 # Conductive Ink PCBs, Introduction
-by Chris Lott
+by <a href="https://github.com/thestumbler">Chris Lott</a>
 
 ![](images/flexible-electronics.jpg)
 
