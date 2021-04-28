@@ -12,7 +12,7 @@ Flexography, or flexo, can print at high speeds and can print on very thin mater
 
 #### [Inkjet](https://en.wikipedia.org/wiki/Inkjet_printing)
 
-This method uses the same concept as common inkjet printers, and in some cases an ordinary inkjet printer can be used with custom inks. Inkjet printing, while not as fast as flexo, is very adaptable. There is almost zero penalty for changing setups from one design to another. Inkjet printing technology can also be used to repair broken traces on existing boards.
+This method uses the same concept as common inkjet printers, and in some cases an <a href="https://epson.com/For-Work/Printers/Inkjet/EcoTank-ET-M1170-Wireless-Monochrome-Supertank-Printer/p/C11CH44201">ordinary inkjet printer</a> can be used with <a href="https://store.novacentrix.com/Metalon-JS-BxxP-silver-inkjet-ink-p/910-0074-01.htm">conductive inks</a>. Inkjet printing, while not as fast as flexo, is very adaptable. There is almost zero penalty for changing setups from one design to another. Inkjet printing technology can also be used to repair broken traces on existing boards.
 
 #### [Silkscreen](https://en.wikipedia.org/wiki/Screen_printing)
 
