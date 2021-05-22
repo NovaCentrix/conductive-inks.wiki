@@ -1,4 +1,5 @@
 # Conductive Ink PCBs, Introduction
+by <a href="https://github.com/thestumbler">Chris Lott</a>
 
 ![](images/flexible-electronics.jpg)
 
@@ -63,13 +64,13 @@ Conductive inks are designed to be conductive, but do not have the same properti
 First, there are four main conductive ink printing technologies:
 
 * Silkscreen (think of tee-shirt or PCB lettering printing)
-* Flexography (think of rubber stamps, which I am told are obsolete)
+* Flexography (think of rubber stamps)
 * Inkjet (think of your home color printer)
 * Aerosol (think of an airbrush tee-shirt artist)
 
-Basically these inks are all a mix of a base material, which is an insulator, and conductive particles. Usually the conductive material is silver (Ag), but some inks use copper (Cu), cupric oxide (CuO), and even carbon (C). Selecting the exact ink and printing technology will be very specific to each project, considering the application, durability, flexibility, environmental factors, type of electronic circuitry, and many more. For my purposes, I'm going to conveniently ignore all these points and focus instead on the basic electrical properties.
+Basically these inks are all a mix of a base material, which is a binder (insulator), and conductive particles. Usually the conductive material is silver (Ag), but some inks use copper (Cu), cupric oxide (CuO), and even carbon (C). Selecting the exact ink and printing technology will be very specific to each project, considering the application, durability, flexibility, environmental factors, type of electronic circuitry, and many more. For my purposes, I'm going to conveniently ignore all these points and focus instead on the basic electrical properties.
 
-Let's a more detailed look at those electrical properties. I reviewed 40-some inks listed on the Novacentrix website and collected their properties in one big table. Then I was able to group and plot their characterizes -- a kind of conductivity competition. The goal is to see how the inks shape up against copper. To start off, let's have a look at the resistivities of these various inks. And looking at this chart, it doesn't look too bad for inks vs copper, yet.
+Let's take a more detailed look at those electrical properties. I reviewed 40-some inks listed on the Novacentrix website and collected their properties in one big table. Then I was able to group and plot their characteristics -- a kind of conductivity competition. The goal is to see how the inks shape up against copper. To start off, let's have a look at the resistivities of these various inks. And looking at this chart, it doesn't look too bad for inks vs copper, yet.
 
 
 ![](images/bulk_resistivities.png)
@@ -107,6 +108,6 @@ I am the proprietor of Chris's Corner, an electrical engineer with more years in
  
 2. Page 465, <a href="https://archive.org/embed/HandbookOfChemistryAndPhysics8thEd.1920">CRC Handbook of Chemistry and Physics, 8th Edition, 1920.</a> from <a href="https://archive.org">the Internet Archive</a>, identifier ark:/13960/t2g751s54, Public Domain Mark 1.0
  
-3. Lead image: from <a href="https://www.novacentrix.com/sites/default/files/flexible-electronics.jpg">Novacentrix website</a>
+3. Lead image: from <a href="https://www.novacentrix.com/sites/default/files/flexible-electronics.jpg">NovaCentrix website</a>
 
 

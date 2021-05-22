@@ -1,4 +1,5 @@
 # Conductive Ink PCBs, DC Analysis
+by <a href="https://github.com/thestumbler">Chris Lott</a>
 
 ![](images/novacentrix-arduino.jpg)
 
@@ -8,19 +9,19 @@ Although my focus is going to be on the electrical aspects of these inks, let's 
 
 #### [Flexography](https://en.wikipedia.org/wiki/Flexography)
 
-Flexography, or flexo, can print at high speeds and can print on very thin materials (imagine a spool of packing tape, for example). There is a bit of setup involved, as printing plates must be made for each design, so flexo is better suited to high volume printing. The investment is pricey -- a flexo printing setup costs well over $100K.
+Flexography, or flexo, can print at high speeds and can <a href="https://nsmz.com/r2r/challenger-600/" target="_blank">print on very thin materials</a> (imagine a spool of packing tape, for example). There is a bit of setup involved, as printing plates must be made for each design, so flexo is better suited to high volume printing. The investment is pricey -- a flexo printing setup costs well over $100K.
 
 #### [Inkjet](https://en.wikipedia.org/wiki/Inkjet_printing)
 
-This method uses the same concept as common inkjet printers, and in some cases an ordinary inkjet printer can be used with custom inks. Inkjet printing, while not as fast as flexo, is very adaptable. There is almost zero penalty for changing setups from one design to another. Inkjet printing technology can also be used to repair broken traces on existing boards.
+This method uses the same concept as common inkjet printers, and in some cases an <a href="https://epson.com/For-Work/Printers/Inkjet/EcoTank-ET-M1170-Wireless-Monochrome-Supertank-Printer/p/C11CH44201" target="_blank">ordinary inkjet printer</a> can be used with <a href="https://store.novacentrix.com/Metalon-JS-BxxP-silver-inkjet-ink-p/910-0074-01.htm" target="_blank">conductive inks</a>. Inkjet printing, while not as fast as flexo, is very adaptable. There is almost zero penalty for changing setups from one design to another. Inkjet printing technology in tandem with optical inspection can also be used to repair broken traces on existing boards.
 
 #### [Silkscreen](https://en.wikipedia.org/wiki/Screen_printing)
 
-Silkscreening has the advantage of an extremely low cost of entry and can be done by hand. With little effort you can be printing circuits on your kitchen table without breaking the bank.
+Silkscreening has the advantage of an extremely low cost of entry and <a href="https://youtu.be/NS8Q9LUIKA8" target="_blank">can be done by hand</a>. With little effort you can be printing circuits on your kitchen table without breaking the bank.
 
 #### [Aerosol](https://en.wikipedia.org/wiki/Printed_electronics#Aerosol_jet_printing)
 
-Aerosol, as its name implies, atomizes the ink to deposit it onto a substrate. One advantage of aerosol printing is that it can apply circuits onto 3D objects, something that is almost impossible with the other techniques.
+Aerosol, as its name implies, atomizes the ink to deposit it onto a substrate. One advantage of aerosol printing is that it can <a href="https://youtu.be/m1YqgEGrbPQ?t=15">apply circuits onto 3D objects</a>, something that is almost impossible with the other techniques.
 
 
 ## DC Analyses
@@ -31,7 +32,7 @@ First of all, let's have a look at some common types of circuits on a typical PC
 
 #### Power
 
-Delivering power to a load, be it your on-board processing circuitry or an external sensors or actuators, is one obvious situation where the resistance of conductive inks could an important factor. Let's consider a few such circuits and see what happens.
+Delivering power to a load, be it your on-board processing circuitry or an external sensor or actuator, is one obvious situation where the resistance of conductive inks could play an important factor. Let's consider a few such circuits and see what happens.
 
 How about the power needs of a small microprocessor board? I took four random modules from my lab bench and measured their current draw. You can see from the result below that anywhere from say 20 mA to 60 mA was needed. 
 
@@ -101,6 +102,6 @@ I am the proprietor of Chris's Corner, an electrical engineer with more years in
 
 ## Credits
 
-1. Lead image: An Arduino built on flex PCB from <a href="https://www.novacentrix.com/sites/default/files/Arduino.jpg">Novacentrix website</a>
+1. Lead image: An Arduino built on flex PCB from <a href="https://www.novacentrix.com/sites/default/files/Arduino.jpg">NovaCentrix website</a>
 
 

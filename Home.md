@@ -1,13 +1,12 @@
-Welcome to the technova wiki!
+Welcome to the NovaCentrix conductive-inks wiki!
 
-* [Test of Images](Welcome-to-the-Technova-Blog-Staging-Wiki)
-* [Trace Resistance Series Pitch](resistance-pitch)
-
+* [Test of Images](Welcome-to-the-NovaCentrix-Blog-Staging-Wiki)
+* [Trace Resistance Blog Series](Conductive-Ink-Trace-Resistance-Blog-Series)
 
 ## Articles
 
-* [1. Conductive Ink PCBs, Introduction](pt1)
-* [2. Conductive Ink PCBs, DC Analysis](pt2)
+* [1. Conductive Ink PCBs, Introduction](Part-1)
+* [2. Conductive Ink PCBs, DC Analysis](Part-2)
 * [3. Conductive Ink PCBs, Dynamic AC Performance](pt3)
 * [4. Conductive Ink PCBs, Defining a Reference PCB](pt4)
 
