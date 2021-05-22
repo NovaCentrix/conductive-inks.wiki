@@ -4,7 +4,18 @@ In the previous articles, we've taken a look at conductive ink PCB traces using 
 
 ## Picking out MCU Design
 
-There are many basic Microcontroller Unit (MCU) board designs from which to choose. I want to select something that is commonly used, and have focused in on an ST Microelectronics Cortex M4 ARM MCU. Even this doesn't narrow down the options very much, as there are probably dozens of such board designs popular today. Since I plan to use Python and Micropython for controlling and collecting data from these experiments, I've decided to base our board's design on the standard [Micropython `pyboard`](. This board uses a very popular ST MCU, the [STM32F405](https://www.st.com/en/microcontrollers-microprocessors/stm32f405-415.html) variant. As with many modern Cortex families, this chip packs a bunch of powerful features, including:
+There are many basic Microcontroller Unit (MCU) board designs from which
+to choose. I want to select something that is commonly used, and have
+focused in on an ST Microelectronics Cortex M4 ARM MCU. Even this
+doesn't narrow down the options very much, as there are probably dozens
+of such board designs popular today. Since I plan to use Python and
+Micropython for controlling and collecting data from these experiments,
+I've decided to base our board's design on the standard [Micropython
+`pyboard`](http://docs.micropython.org/en/latest/pyboard/quickref.html). 
+This board uses a very popular ST MCU, the
+[STM32F405](https://www.st.com/en/microcontrollers-microprocessors/stm32f405-415.html)
+variant. As with many modern Cortex families, this chip packs a bunch of
+powerful features, including:
 
   * Cortex M4 with FPU
   * 168 MHz
