@@ -1,35 +1,4 @@
-vim: set ft=markdown  wrap  tw=0  linebreak spell showbreak=|\   mouse=n:
----
-title: Defining a Reference PCB
-documentclass: extarticle
-colorlinks: true
-urlcolor: blue
-geometry: margin=1cm
-papersize: a4
-fontsize: 14pt
-text-align: left
-hyphenate: false
-header-includes:
-- \usepackage[document]{ragged2e}
-- \lefthyphenmin=64
-- \pagenumbering{gobble}
-
----
-
-<!---
-symOmega = '\u03A9'
-symMu = '\u03BC'
-symDot = '\u00B7'
-
-
-* Part 4: Let's Make a Reference PCB
-  - Specifying a PCB based on previous analyses
-  - Proposed measurement techniques
-    * bit errors
-    * scope eye diagrams
-  - Block diagram and PCB design
-
--->
+# Defining a Reference PCB
 
 In the previous articles, we've taken a look at conductive ink PCB traces using a few back-of-the-envelope calculations. Now that we have a rough idea what to expect, it is time to get on with the fun part of this series -- building a real printed circuit board and testing how it behaves as we tweak the trace resistances. 
 

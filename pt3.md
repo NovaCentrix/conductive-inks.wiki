@@ -1,40 +1,4 @@
-vim: set ft=markdown  wrap  tw=0  linebreak spell showbreak=|\   mouse=n:
----
-title: Dynamic AC Performance
-documentclass: extarticle
-colorlinks: true
-urlcolor: blue
-geometry: margin=1cm
-papersize: a4
-fontsize: 14pt
-text-align: left
-hyphenate: false
-header-includes:
-- \usepackage[document]{ragged2e}
-- \lefthyphenmin=64
-- \pagenumbering{gobble}
-
----
-
-<!---
-symOmega = '\u03A9'
-symMu = '\u03BC'
-symDot = '\u00B7'
-
-
-* Part 3: Dynamic AC Performance
-  - Review of issues for high speed signaling
-  - Calculation using out test interfaces
-  - SPICE analysis and results
-
-* Part 4: Let's Make a Reference PCB
-  - Specifying a PCB based on previous analyses
-  - Proposed measurement techniques
-    * bit errors
-    * scope eye diagrams
-  - Block diagram and PCB design
-
--->
+# Dynamic AC Performance
 
 Last article we looked into the ramifications of using conductive ink PCB traces from a static, DC perspective. Today I'm going to consider the implications from a dynamic point of view. Most of the signal interfaces we use in microcontroller designs today drive very high impedance loads. The impact of increasing the trace resistance connecting to the input gate is an increase in the rise time. Let's take a look at that in more detail.
 
