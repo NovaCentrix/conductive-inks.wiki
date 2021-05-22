@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Defining a Reference PCB</title>
+  <style>
+    html {
+      line-height: 1.5;
+      font-family: Georgia, serif;
+      font-size: 14pt;
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      word-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 1em;
+      }
+    }
+    @media print {
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, 'Lucida Console', Consolas, monospace;
+      font-size: 85%;
+      margin: 0;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+  
+  
+  
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Defining a Reference PCB</h1>
+</header>
+<!---
+symOmega = '\u03A9'
+symMu = '\u03BC'
+symDot = '\u00B7'
+
+
+* Part 4: Let's Make a Reference PCB
+  - Specifying a PCB based on previous analyses
+  - Proposed measurement techniques
+    * bit errors
+    * scope eye diagrams
+  - Block diagram and PCB design
+
+-->
+<p>In the previous articles, we've taken a look at conductive ink PCB traces using a few back-of-the-envelope calculations. Now that we have a rough idea what to expect, it is time to get on with the fun part of this series -- building a real printed circuit board and testing how it behaves as we tweak the trace resistances.</p>
+<h2 id="picking-out-mcu-design">Picking out MCU Design</h2>
+<p>There are many basic Microcontroller Unit (MCU) board designs from which to choose. I want to select something that is commonly used, and have focused in on an ST Microelectronics Cortex M4 ARM MCU. Even this doesn't narrow down the options very much, as there are probably dozens of such board designs popular today. Since I plan to use Python and Micropython for controlling and collecting data from these experiments, I've decided to base our board's design on the standard [Micropython <code>pyboard</code>](. This board uses a very popular ST MCU, the <a href="https://www.st.com/en/microcontrollers-microprocessors/stm32f405-415.html">STM32F405</a> variant. As with many modern Cortex families, this chip packs a bunch of powerful features, including:</p>
+<ul>
+<li>Cortex M4 with FPU</li>
+<li>168 MHz</li>
+<li>1 MB Flash Memory</li>
+<li>192 KB SRAM</li>
+<li>A/D and D/A converters</li>
+<li>Serial I/O peripherals: USART, I2C, SPI, CAN</li>
+<li>USB, Ethernet MAC</li>
+</ul>
+<p>If you haven't seen the <code>pyboard</code> before, it is a compact, general-purpose embedded development board. Its design permits easy expansion, showcases the many of the features of the STM32F405, and acts as a good reference design for projects like ours.</p>
+<p><img src="images/pyboard-photo.jpg" /></p>
+<p><img src="images/pyboard-pinout.jpg" /></p>
+<p>The purpose of this project is to experiment with trace resistance, out board doesn't need to be so compact. I'm planning to spread the components out, making the board a bit bigger. This will make it easier to probe around and take measurements. Also, I will add several dedicated peripherals onto the board rather than using the accessory expansion connectors like the original <code>pyboard</code>. However, I will put my own expansion connector to allow for testing of unexpected problems and/or interfaces if needed later on. Here is a block diagram which will serve as the starting point for the board (note that I haven't given it a name yet, just the generic Project MCU Board).</p>
+<figure>
+<img src="images/devboard-block-diagram.png" alt="Project MCU Board, Block Diagram" /><figcaption aria-hidden="true">Project MCU Board, Block Diagram</figcaption>
+</figure>
+<h2 id="testing-concept">Testing Concept</h2>
+<p>Let's use the example of serial communications using a basic UART to explain the testing concept. We establish a serial link between our MCU test board and a host -- which could be a desktop PC or a Raspberry Pi computer (more on this later). Known test data is sent back and forth over the link, and we look for errors as we crank up the trace resistance (more on this later, too). This notion is not unlike bit error rate testing, although the goal here is not really to measure bit error rates. Rather, it is find the trace resistance at which the communications link breaks down, and to determine why.</p>
+<p>We could use a desktop PC for the above test, because they still have serial ports. Well, they don't actually have real serial ports, but almost all desktop PCs can easily communicate over serial links using USB-to-Serial adaptors. However, when it comes to other serial interfaces like I2C, SPI, CAN, etc., using a desktop PC can be awkward. An easier approach for these interfaces, and UARTs, is to use a Raspberry Pi computer. These have the functionality of desktop PC from the users point of view, regardless of whether you prefer GUI or the command line. And their hardware has built-in serial ports, I2C ports, and SPI ports which can easily be accessed by user programs.</p>
+<figure>
+<img src="images/devboard-proposed-test-setup.png" alt="Project MCU Board, Proposed Test Setup" /><figcaption aria-hidden="true">Project MCU Board, Proposed Test Setup</figcaption>
+</figure>
+<h2 id="changing-the-trace-resistance">Changing the Trace Resistance</h2>
+<p>You may be wondering, "How on Earth is Chris going to change the resistance of PCB copper traces?" Well, I'm not going to. Instead, I'm going to use a variable resistance on a trace to simulate increased trace resistance. This won't be perfect, of course, as the resistance will be lumped rather than distributed, as with conductive inks. But I still think useful results can be obtained with this approximation.</p>
+<p>Now you are probably thinking, "This is going to be a huge board, with dozens of variable resistors installed on each trace." Well, not quite. Instead of putting so many variable resistors all over the board, I will put two-pin jumpers on most of the traces. This allows me to only install those variable resistors in the appropriate location as needed by the test at hand. The concept is best explained by this sketch:</p>
+<figure>
+<img src="images/tracer-concept-sketch.png" alt="Concept Sketch of a Variable Resistance Widget" /><figcaption aria-hidden="true">Concept Sketch of a Variable Resistance Widget</figcaption>
+</figure>
+<p>I'm holding back on the details of how I make this variable resistance until next article. But no matter the approach, having dozens of variable resistors on the board would indeed take up too much PCB real estate. By removing them from the board entirely, and going vertical as shown, it saves considerably on board space. A minimal penalty is imposed on the PCB design -- only a two-pin header on each signal that will be subject to trace resistance experimentation. And as an added bonus, we only need to make a few of these widgets, rather than one for every signal on the board.</p>
+<h2 id="whats-next">What's Next?</h2>
+<p>The next article will describe the mysterious variable resistance device introduced above. Making a separate widget to simulate trace resistance wasn't expected when I planned the original series, but I think we can maintain the original order of the series by breaking up the next article into parts 5a and 5b. I'm also considering an unplanned article to go deeper into the details of the Project MCU Board design.</p>
+<h2 id="about-me">About Me</h2>
+<p>I am the proprietor of Chris's Corner, an electrical engineer with more years in the field than I want to admit. I got hooked on electronics via Ham radio back in the 70s (WD4OLP / HL5ZJJ) and graduated from Georgia Tech in 1985. I've worked on all sorts of electronic projects, from government radars, NASA programs, industrial controllers, and consumer products. I've been here in South Korea for 20 years, where I've established a niche manufacturing company and an engineering consultancy. During pandemic I've sequestered myself here in my home office and laboratory, keeping busy on engineering projects and writing technical articles in my free time.</p>
+<p><img src="images/chris-mugshot-240.jpg" /></p>
+<h2 id="notes">Notes</h2>
+<ol type="1">
+<li><p>Pyboard pinout from Micropython organization website: https://micropython.org/resources/pybv11-pinout.jpg</p></li>
+<li><p>Pyboard photograph from Micropython organization website: https://store.micropython.org/product/PYBv1.1H</p></li>
+</ol>
+</body>
+</html>
