@@ -9,5 +9,6 @@ Welcome to the NovaCentrix conductive-inks wiki!
 * [2. Conductive Ink PCBs, DC Analysis](Part-2)
 * [3. Conductive Ink PCBs, Dynamic AC Performance](pt3)
 * [4. Conductive Ink PCBs, Defining a Reference PCB](pt4)
+* [5a. Conductive Ink PCBs, Trace Resistance Simulator: The TraceR](pt5a)
 
 
