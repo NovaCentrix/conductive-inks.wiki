@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>MCU Test Board -- The TARTE-PY</title>
+  <style>
+    html {
+      line-height: 1.5;
+      font-family: Georgia, serif;
+      font-size: 14pt;
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      word-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 1em;
+      }
+    }
+    @media print {
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, 'Lucida Console', Consolas, monospace;
+      font-size: 85%;
+      margin: 0;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+  
+  
+  
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">MCU Test Board -- The TARTE-PY</h1>
+</header>
+<!---
+symOmega = '\u03A9'
+symMu = '\u03BC'
+symDot = '\u00B7'
+
+* Part 5: Building a Test Bench
+  - Testing concept (don't reinvent the wheel)
+  - Raspberry Pi as main test computer
+  - Writing test software in Python
+  - Measuring with the Oscilloscope
+
+* Part 6: Look at the Results
+  - Unbox the PCB from the factory
+  - Bring up the new PCB, make sure it works
+  - Perform bit error tests
+  - Analyze results
+  - Look at DC Power supply signals
+
+* Part 5c: MCU Test Board, The TARTE-PY
+
+-->
+<p><img src="images/to-be-determined.jpg" /></p>
+<p>Today we will go over the hardware design of the MCU board, which I've named Tarte-Py: Tester for Automatic Resistive Trace Experiments in Python. The board follows closely in concept to the <code>Pyboard</code> as noted in Part 4, but with some slight circuit changes and big mechanical changes to better fit our application.</p>
+<h2 id="pyboard-comparison-features">Pyboard Comparison, Features</h2>
+<p><img src="images/pyboard-vs-tarte-compare.png" /></p>
+<p>I've tried not to stray too far from the Pyboard design. All the basic features are present and connected in the same manner to the microprocessor. Above is a comparison chart of the basic features. Differences of note are summarized in the sections below.</p>
+<h4 id="usb-on-the-go-capability">USB On-The-Go Capability</h4>
+<p>The Pyboard has unpopulated circuitry to support powering a USB device. I thought we might have some future applications for this, so I populated the circuit on the Tarte-Py board.</p>
+<h4 id="real-time-clock-battery">Real-Time Clock Battery</h4>
+<p>The Pyboard has pins where you can connect a RTC backup battery. This keeps the date and time even when the board is not powered up. Since there is so much space on this board, that I went ahead and just put the battery itself (a CR2032 coin cell).</p>
+<h4 id="boot-button">Boot Button</h4>
+<p>This MCU has a pin which controls whether the user code or a factory boot-loader is executed at power-up. I added a push button for this boot pin. Based on my experience, this can be helpful and there was plenty of room on the board.</p>
+<h4 id="user-buttons">User Buttons</h4>
+<p>I added several more user buttons in addition to the one present on the Pyboard. There are four new buttons corresponding to each of the four LED colors, plus two general purpose extra buttons. The push-action button of the new rotary encoder knob corresponds to the existing Pyboard user button.</p>
+<h4 id="oled-display-and-rotary-encoder">OLED Display and Rotary Encoder</h4>
+<p>Just for fun, I added a rotary encoder dial input and an OLED display. These are inexpensive, require very few additional pins, and open up the possibility of a stand-alone menu driven system in the software.</p>
+<h4 id="magnetoresistive-nvram">Magnetoresistive NVRAM</h4>
+<p>This is another "just for fun" addition. I was recently watching this <a href="https://www.youtube.com/watch?v=m8TSiKHZbC8">series on building a sub-$1000 cubesat</a>, and found that magnetoresistive MRAM chips are readily available and not wildly expensive. As someone who has used a computer with real hand-threaded core memory, I just couldn't resist the chance to play with this technology.</p>
+<h4 id="can-bus">CAN Bus</h4>
+<p>I didn't bring out the CAN bus to a connector, because I stole those MCU pins to interface with the MRAM and the OLED. Also, I don't have any CAN widgets, and I didn't see that we could learn anything new from CAN that we couldn't learn from the other serial interfaces. That said, if we need to test the CAN bus interface later on, I can jumper those signals easily via test points.</p>
+<h4 id="expansion">Expansion</h4>
+<p>The Pyboard takes a clever approach implementing expansion modules. There are two groups of sixteen expansion pins are aligned along the edge of the board. These groups are labeled X and Y. Each group uses 8 pins from each side of the Pyboard. This way, a typical expansion module can be plugged into the Pyboard in either of two orientations, 180 degrees apart. For the Tarte-Py board, I decided a simple 8-bit port was sufficient for any expansions that we might need.</p>
+<h4 id="analog-io">Analog I/O</h4>
+<p>The Pyboard has connections for all the ADC and DAC pins of the MCU. I felt that just two analog signals would be enough for this application. Accordingly, the Tarte-Py has two analog inputs, and two outputs. The outputs may be either a DAC signal or a PWM.</p>
+<h2 id="pyboard-comparison-mechanical">Pyboard Comparison, Mechanical</h2>
+<p><img src="images/pyboard-and-case.jpg" /></p>
+<p>Damien George, the original author of Micropython and designer of the Pyboard, did a great job of cramming a lot of circuitry into a such a small package. My Tarte-Py version completely undoes all his hard work, exploding this compact 42 x 33 mm layout into a whopping 210 x 120 mm (an 18:1 increase). There was some method to my madness, however. Since I want to be able to insert the TraceR modules at many locations, I had to spread out the circuitry quite a bit. I also added copious test point for probing waveforms and voltages, and each test point takes up space as well. And since the board is already so big, why not put an OLED display, some buttons and a knob.</p>
+<p><img src="images/pyboard-vs-tarte-size.jpg" /></p>
+<p>This is the real PCB, without parts, which just arrived a few days ago. What's with the shape? Well, I really wanted to make it look like a big resistor symbol, but quickly realized that was too complicated. Instead, I took the shape of the TraceR module and scaled it up.</p>
+<h2 id="tracer-module-socket-locations">TraceR Module Socket Locations</h2>
+<p>I was liberal in placing TraceR sockets on almost every signal imaginable. These fall into a few categories.</p>
+<ul>
+<li>Normal low-current signals used for I/O</li>
+<li>Higher current relay / LED drive signals</li>
+<li>Power supply traces</li>
+</ul>
+<p>Because the TraceR modules incorporate a pair of traces in their design, the sockets are arranged in pairs as well. The power traces put both variable resistors of the TraceR module in parallel to lower the resistance and increase the current carrying ability.</p>
+<h2 id="why-are-we-doing-this-again">Why Are We Doing This Again?</h2>
+<p>You might reasonably wonder, why go to the effort of molding our project to mimic an existing project. Why not just make a unique board from scratch, with exactly those connections and devices needed and no more. The answer is two-fold. First of all, almost any MCU would be suitable for this trace resistance project -- its requirements are very flexible. Since I could make a suitable board in a dozen different ways, why not use the Pyboard as a starting point? The second reason is that we're not building upon just any open source project. Instead, we're building upon Micropython designer's reference board designed precisely for Micropython. Sure, I could make a custom designed board, tweak the Micropython parameters, and compile my own version of Micropython. But there is no reason to do this. With this selected approach I should be up and running in just minutes using the standard Pyboard build of Micropython (knock on wood).</p>
+<h2 id="build-logs-and-notes">Build Logs and Notes</h2>
+<p>Those of you who are just interested in the experiments and bored by these electronic and software design details can now breathe a collective sigh of relief. From now on, I will be putting my detailed design and reference notes into a build log of each relevant repository. These will be in, or linked to from, the <code>readme.md</code> file so they will be easy to find. To date, the repositories for the designs are as follows:</p>
+<ul>
+<li>TraceR Module
+<ul>
+<li><a href="https://github.com/NovaCentrix/chris-tracer-python">Software (Python)</a></li>
+<li><a href="https://github.com/NovaCentrix/chris-tracer-pcb">PCB (KiCad)</a></li>
+</ul></li>
+<li>Tarte-Py Module
+<ul>
+<li><a href="https://github.com/NovaCentrix/chris-tarte-py-pcb">PCB (KiCad)</a></li>
+<li><a href="images/coming-soon.png">Software (Python) COMING SOON</a></li>
+</ul></li>
+<li>Test Control Computer
+<ul>
+<li><a href="images/coming-soon.png">Software (Python) COMING SOON</a></li>
+</ul></li>
+</ul>
+<h2 id="whats-next">What's Next?</h2>
+<p>Now comes the really fun and exciting part of this project -- build the boards and begin testing. I'm going to be elbows-deep in solder paste and Python this week. If all goes as planned, the next article will show the assembly and initial bringing up of the Tarte-Py board. I plan to do the serial data test first, and see how much trace resistance the link can tolerate.</p>
+<h2 id="about-me">About Me</h2>
+<p>I am the proprietor of Chris's Corner, an electrical engineer with more years in the field than I want to admit. I got hooked on electronics via Ham radio back in the 70s (WD4OLP / HL5ZJJ) and graduated from Georgia Tech in 1985. I've worked on all sorts of electronic projects, from government radars, NASA programs, industrial controllers, and consumer products. I've been here in South Korea for 20 years, where I've established a niche manufacturing company and an engineering consultancy. During pandemic I've sequestered myself here in my home office and laboratory, keeping busy on engineering projects and writing technical articles in my free time.</p>
+<p><img src="images/chris-mugshot-240.jpg" /></p>
+</body>
+</html>
