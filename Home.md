@@ -10,7 +10,7 @@ Welcome to the NovaCentrix conductive-inks wiki!
 * [3. Conductive Ink PCBs, Dynamic AC Performance](pt3)
 * [4. Conductive Ink PCBs, Defining a Reference PCB](pt4)
 * [5a. Conductive Ink PCBs, Trace Resistance Simulator: The TraceR](pt5a)
-* [5a. Conductive Ink PCBs, Building a Test Bench](pt5b)
-* [5a. Conductive Ink PCBs, MCU Test Board -- The Tarte-Py ](pt5c)
+* [5b. Conductive Ink PCBs, Building a Test Bench](pt5b)
+* [5c. Conductive Ink PCBs, MCU Test Board -- The Tarte-Py ](pt5c)
 
 
