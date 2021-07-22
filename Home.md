@@ -12,5 +12,6 @@ Welcome to the NovaCentrix conductive-inks wiki!
 * [5a. Conductive Ink PCBs, Trace Resistance Simulator: The TraceR](pt5a)
 * [5b. Conductive Ink PCBs, Building a Test Bench](pt5b)
 * [5c. Conductive Ink PCBs, MCU Test Board -- The Tarte-Py ](pt5c)
+* [6a. Conductive Ink PCBs, Tarte-Py Assembly and First Tests](pt6a)
 
 
