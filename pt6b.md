@@ -80,9 +80,7 @@ The Tarte-Py USB port is connected to the Raspberry Pi test computer. The test i
 
 The beginning measurement of the test is with the clock program running on the Tarte-Py. The TraceR module is set at 6 ohms, about the lowest value it can go (both channels set to 12 ohms), and both TraceR relays are shorted. Regulator output before the TraceR module is confirmed to be 3.3V by a manual measurement, and the test begins by increasing the resistance slowly. The measured values of current and voltage are shown and plotted below.
 
-![DC Performance Test, Manual Measurements](images/dc-manual-measurements-600.jpg)
-
-![DC Performance Test, Plotted Results](images/dc-performance-plot.png)
+![DC Performance Test Results](images/dc-performance-measurement-plot.png)
 
 ## What Does It Mean?
 
