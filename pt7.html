@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>TARTE-PY Transient Analysis</title>
+  <style>
+    html {
+      line-height: 1.5;
+      font-family: Georgia, serif;
+      font-size: 14pt;
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      word-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 1em;
+      }
+    }
+    @media print {
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, 'Lucida Console', Consolas, monospace;
+      font-size: 85%;
+      margin: 0;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+  
+  
+  
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">TARTE-PY Transient Analysis</h1>
+</header>
+<!---
+symOmega = '\u03A9'
+symMu = '\u03BC'
+symDot = '\u00B7'
+
+Part 7: Transient Analysis
+
+Perform dynamic tests
+Present eye diagram charts
+Analyze AC test results
+Examine crystal oscillator performance
+
+-->
+<p><img src="images/transient-analysis-setup-doubled.jpg" /></p>
+<p>In this post we will examine some transient response tests as a function of trace resistance. And I've found the solution of the less-than-perfect serial port errors. This is part 7 of the series on conductive inks, and will wrap up the experiments portion of this series. The next and final post will be a summary of lessons learned.</p>
+<h2 id="transient-analysis">Transient Analysis</h2>
+<figure>
+<img src="images/transient-testing-approach.png" alt="DC Performance Test Layout" /><figcaption aria-hidden="true">DC Performance Test Layout</figcaption>
+</figure>
+<p>We got a taste of transient response at the end of part 6a, when I plotted transition times of the 115,200 baud serial experiment. This time, we will use the PWM output mode and just generate a high-speed (relatively speaking) square wave. Monitor this on the oscilloscope and capture the "eye-diagram" as we increase the simulated trace resistance. Sounds easy.</p>
+<figure>
+<img src="images/dialing-up-the-pulse-train.jpg" alt="Dialing up the Pulse Train" /><figcaption aria-hidden="true">Dialing up the Pulse Train</figcaption>
+</figure>
+<p>I wrote a short test program to configure the PWM output using the rotary dial and OLED screen (see note below). With this simple interface, you can set frequency of the pulses and the duty factor (which I left at 50% during these tests). The goal here is to use a signal that's up in the several MHz rather than KHz range.</p>
+<p>This is going to push the limits of my TraceR module, which as you may recall from part 5a, has a bandwidth limit of several MHz as well. And indeed, using the TraceR caused some weirdness in the signal. Digipots aren't quite real resistors, and they have some voltage restrictions and are connected on one side to a running MCU. Rather than stopping the tests and designing a new TraceR from scratch, I opted to pull the decade resistance box off the shelf and use that instead. Since it's controlled by hand using a bunch of rotary switches, that means this test won't be automatically controlled.</p>
+<figure>
+<img src="images/decade-resistor-box-replaces-tracer.jpg" alt="Test Setup Showing Decade Resistor Box" /><figcaption aria-hidden="true">Test Setup Showing Decade Resistor Box</figcaption>
+</figure>
+<h2 id="rapid-transitions-and-overshoot">Rapid Transitions and Overshoot</h2>
+<figure>
+<img src="images/speed-ohms-000-ringing.png" alt="Signal Overshoot and Ringing" /><figcaption aria-hidden="true">Signal Overshoot and Ringing</figcaption>
+</figure>
+<p>With no simulated trace resistance, the pulse transitions ring for a few nanoseconds before settling down. This is to be expected when you have rapid rise times driving a high impedance load. In fact, designers often put series resistors on such traces to slow down the transitions and reduce unintended RF emissions.</p>
+<p>So next I began increasing the simulated trace resistance using the knobs on the decade resistor box. I went in ten ohm steps, grabbing an oscilloscope screen capture each time. With only 26 steps between 0 and 250, and the screen capture consisting of running a quick Python script, the process wasn't too painful. Putting all 26 traces in a single figure was too messy, so I only show the data at 50 ohm steps in the figure below. As you can see, and as we expect, when the simulated trace resistance is increased, the rise times decrease and the ringing becomes damped.</p>
+<figure>
+<img src="images/many-eyes-annotated.png" alt="Gradual Dampening with Increased Trace Resistance" /><figcaption aria-hidden="true">Gradual Dampening with Increased Trace Resistance</figcaption>
+</figure>
+<p>Looking at the 300 ohm eye diagram trace, it looks pretty bad. It is basically a saw tooth shape -- the signal changes state before the voltage at the load has had a chance to stabilize. You probably wouldn't want to operate your circuits in this regime. But to put things into perspective, let's take a look at a 500 KHz signal. This is almost five times the frequency of our 115,200 baud serial link from before. Even if I crank up the trace resistance to 1000 ohms, when viewed from a 500 KHz square wave the slow rise time very likely won't be a problem.</p>
+<figure>
+<img src="images/eye-999-500KHz.png" alt="Square Wave at 500 KHz with 1000 Ohm Trace Resistance" /><figcaption aria-hidden="true">Square Wave at 500 KHz with 1000 Ohm Trace Resistance</figcaption>
+</figure>
+<p>We can conclude from these tests that using conductive ink traces on such signals not only isn't bad, in many circuits it is helpful. There are some exceptions which could prove challenging to solve. If your design relies on a precise pulse edge for accurate timing, for example, you can't have the signal leisurely ambling its way up to Vdd. If you're driving a signal into a low impedance input, like 1K, 120, or 50 ohms, having traces of a hundred or more ohms is probably going to be unacceptable. We will look at some mitigation strategies for conductive ink circuit designs in future posts, but the simplest advice for now is to just keep the lengths of such traces very short.</p>
+<h2 id="serial-link-errors-mystery-solved">Serial Link Errors, Mystery Solved</h2>
+<figure>
+<img src="images/serial-link-errors-solved.png" alt="Zero Errors? Goal Accomplished!" /><figcaption aria-hidden="true">Zero Errors? Goal Accomplished!</figcaption>
+</figure>
+<p>At least, I'm calling it solved. Feel free to challenge me if you have any other ideas. After the follow-on tests I reported on last week, I formed a working hypothesis. As fast as computers are these days, we sometimes forget that the typical operating systems (Windows, Unix/Linux, macOS) are NOT real-time. The OS can, and does, interrupt your task from time to time to go handle bookkeeping jobs. These can take tens of milliseconds, or even more when hard disk operations are involved. The test control computer was a Raspberry Pi, which is running its own tailored version of the Debian Linux distribution (formerly called Raspbian, not just Raspberry Pi OS). Considering the Pi is a slower computer than most, it seemed reasonable to conclude that I was losing serial characters because the OS was off doing housekeeping and the serial receive buffer overflowed.</p>
+<p>There are several ways to test this theory, but I took a quick and lazy approach. The first, and laziest, test was to run the test program on a faster computer. I used a Debian desktop computer running an Intel Core i5-7500 CPU at 3.4 GHz. This processor is almost 8x more powerful than the Pi (see note below). Those tests completed with no errors.</p>
+<figure>
+<img src="images/fast-h750-aliman-dev-board.jpg" alt="Cortex-M7F-based STM32H750 &quot;Aliman&quot; Demo Board" /><figcaption aria-hidden="true">Cortex-M7F-based STM32H750 "Aliman" Demo Board</figcaption>
+</figure>
+<p>I wanted to do one more test, and selected a fast MCU: the STM32H750, a Cortex-M7F processor running at 480 MHz. I was able to procure a nifty demo board locally in South Korea, no small feat given the ongoing global chip shortages. I first ported Micropython to the board in short order, and then modified my Python testing script a little to run under Micropython (it lacks a few features of Python). Running the serial link tests from the Cortex-M7F also showed zero errors.</p>
+<p>One could do more thorough debugging. For example, look at the serial port hardware registers and study the FIFO behavior as errors happen. Of course, one way to fix this is to avoid the situation entirely by implementing hardware handshaking. This can fix these kinds of problems, although I've seen UART designs that could still fail in certain circumstances despite the handshaking. But unless some other reason comes along to dig deeper into this, I'm calling this mystery solved.</p>
+<h2 id="testing-wrap-up">Testing Wrap-up</h2>
+<p>With this post, we conclude the tests which I had initially planned for this series. A few more testing ideas have come to mind. But its difficult to determine which ones make sense to the conductive ink community. I've discovered some issues with the TraceR module, and will be pondering ways to improve on the design. Regardless, the test bench exists, and is available for further testing down the road. I also envision some new experiments associated with my next series of posts, to be revealed later.</p>
+<h2 id="whats-next">What's Next?</h2>
+<p>In the next and final post of the series, I will summarize all the lessons learned to-date. This will include a set of electronic design considerations to be aware of when designing your conductive ink printed circuit. Don't forget to get in touch if you have any specific tests you'd like me to try out. With the test bench completed, it's reasonably easy to perform new experiments.</p>
+<h2 id="about-me">About Me</h2>
+<p>I am the proprietor of Chris's Corner, an electrical engineer with more years in the field than I want to admit. I got hooked on electronics via Ham radio back in the 70s (WD4OLP / HL5ZJJ) and graduated from Georgia Tech in 1985. I've worked on all sorts of electronic projects, from government radars, NASA programs, industrial controllers, and consumer products. I've been here in South Korea for 20 years, where I've established a niche manufacturing company and an engineering consultancy. During pandemic I've sequestered myself here in my home office and laboratory, keeping busy on engineering projects and writing technical articles in my free time.</p>
+<p><img src="images/chris-mugshot-240.jpg" /></p>
+<h2 id="notes">Notes</h2>
+<ol type="1">
+<li><p>Keeping with the laziness trend, I searched around for a Python rotary encoder module I could quickly adapt in my code. I found <a href="https://github.com/gurgleapps/rotary-encoder">this GitHub repository</a> which was precisely what I needed. There was even an accompanying YouTube video by a bright girl whose entire family is into computer programming, hardware tinkering, and application development.</p></li>
+<li><p>This <a href="https://www.cpubenchmark.net/compare/Intel-i5-7500-vs-BCM2711/2910vs4297">CPU comparison from PassMark</a> shows a comparison between the Intel Core i5-7500 and the Broadcom BCM2711 processor.</p></li>
+</ol>
+</body>
+</html>
