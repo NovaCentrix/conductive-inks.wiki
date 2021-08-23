@@ -15,5 +15,6 @@ Welcome to the NovaCentrix conductive-inks wiki!
 * [6a. Conductive Ink PCBs, Tarte-Py Assembly and First Tests](pt6a)
 * [6b. Conductive Ink PCBs, Tarte-Py DC Performance Testing](pt6b)
 * [7. Conductive Ink PCBs, Tarte-Py Transient Analysis](pt7)
+* [8. Conductive Ink PCBs, Wrap Up](pt8)
 
 
