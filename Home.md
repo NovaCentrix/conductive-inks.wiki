@@ -17,4 +17,6 @@ Welcome to the NovaCentrix conductive-inks wiki!
 * [7. Conductive Ink PCBs, Tarte-Py Transient Analysis](pt7)
 * [8. Conductive Ink PCBs, Wrap Up](pt8)
 
+## Heater Sheets using Resistive Inks
 
+* [1. Flexible Heater Sheets](sheets1)
